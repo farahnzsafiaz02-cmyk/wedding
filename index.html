@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wedding"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#a5104f">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{position:fixed;inset:0;display:flex;flex-direction:column;background:light-dark(#fff,#1d0a14);font:17px/1.5 system-ui,sans-serif}
+#top{flex:none;height:env(safe-area-inset-top,0px);background:light-dark(#a5104f,#7d0b3b)}#bot{flex:none;height:env(safe-area-inset-bottom,0px)}
+iframe{flex:1;min-height:0;width:100%;border:0;display:block}
+form{flex:1;background:#a5104f;color:#fff;display:grid;align-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+img{width:120px;border-radius:27px}h1{margin:0;font-size:28px}p{margin:0;max-width:34ch}
+input,button{width:100%;max-width:340px;min-height:50px;border:0;border-radius:12px;padding:10px 14px;font:inherit}input{background:#fff;color:#2b0a1a}button{background:#ffb81c;color:#2b0a1a;font-weight:700}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="top"></div>
+<form id="f" hidden><img src="icon.png" alt=""><h1>Wedding</h1><p>Paste your Google app link, the one ending in /exec. You only do this once.</p><input id="u" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Google app link" placeholder="https://script.google.com/…/exec"><p id="m" role="alert"></p><button>Open</button></form>
+<div id="bot"></div>
+<script>
+{
+const $=i=>document.getElementById(i),ok=s=>/^[\w-]{20,200}$/.test(s||'');
+const open=id=>{$('f').hidden=true;document.querySelector('iframe')?.remove();const w=document.createElement('iframe');w.title='Wedding budget';w.allow='web-share; clipboard-write; fullscreen';w.src='https://script.google.com/macros/s/'+id+'/exec';$('f').after(w);
+try{localStorage.setItem('app',id)}catch{}if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)};
+let id=location.hash.slice(1);if(!ok(id)){try{id=localStorage.getItem('app')}catch{}}
+if(ok(id))open(id);else $('f').hidden=false;
+$('f').addEventListener('submit',e=>{e.preventDefault();const m=$('u').value.trim().match(/^https:\/\/script\.google\.com\/macros\/(?:u\/\d+\/)?s\/([\w-]{20,200})\/exec/);if(m)open(m[1]);else $('m').textContent='That is not the right link. Copy the full Web app link ending in /exec.'});
+}
+</script></body></html>
